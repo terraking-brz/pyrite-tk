@@ -1,6 +1,6 @@
 # Pyrite Financial — Braze identity demo
 
-A one-page mortgage site for a fictional bank. It shows the Braze Web SDK
+A one-page mortgage demo site for a fictional bank. It shows the Braze Web SDK
 going from an anonymous visitor to a known user, then creates a duplicate
 profile on purpose and merges it away.
 
