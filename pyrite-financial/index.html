@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mortgages | Pyrite Financial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Pyrite Financial home">
+      <svg viewBox="0 0 40 44" width="38" height="42" aria-hidden="true">
+        <g fill="none" stroke="#b8956a" stroke-width="1.6">
+          <path d="M20 2 L38 12 L38 32 L20 42 L2 32 L2 12 Z" />
+          <path d="M20 2 L20 42 M2 12 L38 32 M38 12 L2 32" />
+        </g>
+      </svg>
+      <span>Pyrite<br />Financial</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#" class="active">Personal</a>
+      <a href="#">Business</a>
+      <a href="#">Investing</a>
+      <a href="#">About us</a>
+    </nav>
+    <div class="auth" id="auth-area">
+      <button class="btn btn-primary" data-open-login="signup">Sign up</button>
+      <button class="btn btn-ghost" data-open-login="login">Log in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Home loans</p>
+        <h1>A mortgage that fits the life you're building</h1>
+        <p class="lede">Compare today's rates, estimate your monthly payment, and get pre-qualified in minutes — no impact to your credit score.</p>
+        <div class="hero-ctas">
+          <a href="#rates" class="btn btn-primary btn-lg" data-track="mortgage_cta_clicked" data-cta="compare_rates">Compare today's rates</a>
+          <button class="btn btn-ghost btn-lg" id="prequal-hero">Get pre-qualified</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hc-label">Today's 30-year fixed</div>
+        <div class="hc-rate">6.125<span>%</span></div>
+        <div class="hc-apr">6.284% APR</div>
+        <div class="hc-divider"></div>
+        <div class="hc-row"><span>Est. payment on $400k</span><strong>$2,430/mo</strong></div>
+        <div class="hc-row"><span>Rates updated</span><strong id="rates-date"></strong></div>
+      </div>
+    </section>
+
+    <section class="rates" id="rates">
+      <h2>Today's mortgage rates</h2>
+      <p class="section-sub">Rates assume a $400,000 loan, 20% down, and a 740+ credit score. Illustrative only.</p>
+      <div class="rate-grid" id="rate-grid"></div>
+    </section>
+
+    <section class="calc" id="calculator">
+      <div class="calc-copy">
+        <h2>Estimate your monthly payment</h2>
+        <p class="section-sub">Adjust the numbers to see what fits your budget.</p>
+      </div>
+      <form class="calc-form" id="calc-form">
+        <label>Home price
+          <input type="number" id="calc-price" value="500000" min="50000" step="5000" />
+        </label>
+        <label>Down payment
+          <input type="number" id="calc-down" value="100000" min="0" step="5000" />
+        </label>
+        <label>Loan product
+          <select id="calc-product"></select>
+        </label>
+        <div class="calc-result">
+          <span>Estimated principal &amp; interest</span>
+          <strong id="calc-payment">—</strong>
+        </div>
+        <button type="submit" class="btn btn-primary">Save this estimate</button>
+      </form>
+    </section>
+
+    <section class="prequal">
+      <h2>Ready to take the next step?</h2>
+      <p class="section-sub">Sign in to start your pre-qualification. Your saved rates and estimates come with you.</p>
+      <button class="btn btn-primary btn-lg" id="prequal-bottom">Start pre-qualification</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Pyrite Financial is a fictional company used for product demonstrations. Rates shown are illustrative and not an offer of credit.</p>
+  </footer>
+
+  <!-- Login / sign-up modal -->
+  <dialog id="login-dialog">
+    <form method="dialog" id="login-form">
+      <h2 id="login-title">Log in</h2>
+      <p class="section-sub">Demo only — no password needed.</p>
+      <label>Customer ID (Braze external ID)
+        <input id="login-id" required placeholder="cust_10421" autocomplete="off" />
+      </label>
+      <label>First name
+        <input id="login-first" placeholder="Flora" autocomplete="off" />
+      </label>
+      <label>Email
+        <input id="login-email" type="email" placeholder="flora@pyrite.test" autocomplete="off" />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="login-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="login-submit">Log in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Braze demo panel -->
+  <button class="demo-toggle" id="demo-toggle">Braze demo</button>
+  <aside class="demo-panel" id="demo-panel" aria-label="Braze demo panel">
+    <div class="dp-head">
+      <strong>Braze demo panel</strong>
+      <button class="dp-close" id="demo-close" aria-label="Close">×</button>
+    </div>
+    <dl class="dp-state">
+      <dt>SDK</dt><dd id="st-sdk">—</dd>
+      <dt>User</dt><dd id="st-user">—</dd>
+      <dt>Device ID</dt><dd id="st-device">—</dd>
+    </dl>
+
+    <h3>1 · Anonymous → known</h3>
+    <ol class="dp-steps">
+      <li>Browse rates &amp; use the calculator while logged out.</li>
+      <li>Log in with a <em>new</em> customer ID. The anonymous events merge into that profile.</li>
+    </ol>
+
+    <h3>2 · Duplicate on purpose, then fix</h3>
+    <label class="dp-label">Duplicate external ID
+      <input id="dup-id" placeholder="(uses the email)" />
+    </label>
+    <div class="dp-buttons">
+      <button class="btn btn-sm" id="btn-dup">Create duplicate</button>
+      <button class="btn btn-sm btn-primary" id="btn-merge">Fix: merge into primary</button>
+    </div>
+    <label class="dp-label">Demo passcode (if set on server)
+      <input id="merge-pass" type="password" autocomplete="off" />
+    </label>
+
+    <h3>Reset</h3>
+    <div class="dp-buttons">
+      <button class="btn btn-sm" id="btn-wipe">Log out → new anonymous visitor</button>
+    </div>
+
+    <h3>Activity sent to Braze</h3>
+    <ul class="dp-log" id="dp-log"></ul>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

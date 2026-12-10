@@ -1,0 +1,6 @@
+{
+  "name": "pyrite-financial",
+  "private": true,
+  "type": "module",
+  "description": "Pyrite Financial mortgage demo site for Braze Web SDK identity scenarios"
+}
